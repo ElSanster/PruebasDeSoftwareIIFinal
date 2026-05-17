@@ -1,0 +1,49 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: opencart
+      MYSQL_USER: opencart
+      MYSQL_PASSWORD: opencartpass
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  opencart:
+    image: php:8.1-apache
+    ports:
+      - "8080:80"
+    volumes:
+      - opencart_data:/var/www/html
+    depends_on:
+      - db
+    command: >
+      bash -c "
+        apt-get update -qq &&
+        apt-get install -y unzip curl libpng-dev libjpeg-dev libzip-dev zip -qq &&
+        docker-php-ext-install mysqli pdo pdo_mysql gd zip &&
+        a2enmod rewrite &&
+        if [ ! -f /var/www/html/index.php ]; then
+          echo 'Descargando OpenCart...' &&
+          curl -sL https://github.com/opencart/opencart/releases/download/4.0.2.3/opencart-4.0.2.3.zip -o /tmp/opencart.zip &&
+          echo 'Extrayendo...' &&
+          unzip -q /tmp/opencart.zip -d /tmp/oc_extracted &&
+          echo 'Estructura del ZIP:' &&
+          ls /tmp/oc_extracted/ &&
+          cp -r /tmp/oc_extracted/opencart-4.0.2.3/upload/. /var/www/html/ &&
+          cp /var/www/html/config-dist.php /var/www/html/config.php &&
+          cp /var/www/html/admin/config-dist.php /var/www/html/admin/config.php &&
+          chown -R www-data:www-data /var/www/html &&
+          chmod -R 755 /var/www/html &&
+          echo 'OpenCart listo en /var/www/html';
+        else
+          echo 'OpenCart ya instalado, saltando descarga';
+        fi &&
+        apache2-foreground
+      "
+
+volumes:
+  db_data:
+  opencart_data:

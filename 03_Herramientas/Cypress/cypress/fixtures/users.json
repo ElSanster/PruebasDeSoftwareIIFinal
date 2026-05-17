@@ -1,0 +1,9 @@
+{
+  "valid":   { "email": "johndoe@test.com",   "password": "Test@1234"  },
+  "invalid": { "email": "noexiste@test.com",  "password": "wrongpass"  },
+  "new": {
+    "firstname": "John", "lastname": "Doe",
+    "email": "newuser_{{timestamp}}@test.com",
+    "phone": "3001234567", "password": "Test@1234"
+  }
+}

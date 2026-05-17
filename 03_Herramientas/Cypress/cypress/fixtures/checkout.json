@@ -1,0 +1,14 @@
+{
+  "shipping": {
+    "firstname": "John",
+    "lastname": "Doe",
+    "address": "123 Test Street",
+    "city": "Bogotá",
+    "postcode": "110111",
+    "country": "Colombia",
+    "region": "Bogotá D.C."
+  },
+  "payment": {
+    "method": "cod"
+  }
+}

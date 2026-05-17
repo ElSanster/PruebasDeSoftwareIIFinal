@@ -1,0 +1,13 @@
+{
+  "existing": {
+    "name": "MacBook",
+    "category": "Laptops & Notebooks"
+  },
+  "nonexistent": {
+    "name": "xyzproductofalso"
+  },
+  "detail": {
+    "name": "MacBook Pro",
+    "quantity": 2
+  }
+}

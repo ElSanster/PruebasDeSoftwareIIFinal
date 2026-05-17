@@ -1,0 +1,15 @@
+{
+  "devDependencies": {
+    "cypress": "^15.15.0"
+  },
+  "scripts": {
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:reset": "docker-compose down -v && docker-compose up -d",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:headed": "cypress run --headed --browser chrome",
+    "cy:seed": "cypress run --spec 'cypress/e2e/setup/seed.cy.js'",
+    "test": "echo \"No tests specified\" && exit 0"
+  }
+}
